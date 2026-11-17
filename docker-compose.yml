@@ -274,23 +274,6 @@ services:
     volumes:
       - ./config/recyclarr:/config
 
-  scrutiny:
-    image: ghcr.io/analogj/scrutiny:master-omnibus
-    container_name: scrutiny
-    restart: unless-stopped
-    cap_add:
-      - SYS_RAWIO
-      - SYS_ADMIN
-    volumes:
-      - /run/udev:/run/udev:ro
-      - ./config/scrutiny:/opt/scrutiny/config
-      - ./config/scrutiny/influxdb:/opt/scrutiny/influxdb
-    ports:
-      - "127.0.0.1:8090:8080"
-    devices:
-      - /dev/sda
-      - /dev/sdb
-
   homepage:
     image: ghcr.io/gethomepage/homepage:latest
     container_name: homepage
@@ -318,15 +301,6 @@ services:
       - ./config/caddy/conf:/etc/caddy:ro
       - ./config/caddy/data:/data
       - ./config/caddy/config:/config
-
-  beszel:
-    image: henrygd/beszel:latest
-    container_name: beszel
-    restart: unless-stopped
-    volumes:
-      - ./config/beszel:/beszel_data
-    ports:
-      - "127.0.0.1:8091:8090"
 
   homeassistant:
     image: ghcr.io/home-assistant/home-assistant:2026.11.0

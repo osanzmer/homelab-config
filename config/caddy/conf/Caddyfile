@@ -42,14 +42,6 @@ docker.home.lab {
 	import solo_oscar
 	reverse_proxy dockge:5001
 }
-monitor.home.lab {
-	import solo_oscar
-	reverse_proxy beszel:8090
-}
-disks.home.lab {
-	import solo_oscar
-	reverse_proxy scrutiny:8080
-}
 downloads.home.lab {
 	import solo_oscar
 	reverse_proxy qbittorrent:8080
@@ -126,4 +118,9 @@ docs.home.lab {
 sync.home.lab {
 	import solo_oscar
 	reverse_proxy syncthing:8384
+}
+
+gpt.home.lab {
+	import solo_oscar
+	reverse_proxy paperless-gpt:8080
 }
