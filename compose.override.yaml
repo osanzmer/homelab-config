@@ -1,0 +1,26 @@
+services:
+  paperless-gpt:
+    image: icereed/paperless-gpt:latest
+    container_name: paperless-gpt
+    restart: unless-stopped
+    environment:
+      PAPERLESS_BASE_URL: http://paperless:8000
+      PAPERLESS_PUBLIC_URL: https://docs.home.lab
+      PAPERLESS_API_TOKEN: ${PAPERLESS_GPT_TOKEN}
+      LLM_PROVIDER: ollama
+      LLM_MODEL: qwen3:4b
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_THINK: "false"
+      LLM_LANGUAGE: Spanish
+      OLLAMA_KEEP_ALIVE: "2m"
+      TOKEN_LIMIT: "2000"
+      CREATE_NEW_TAGS: "false"
+      AUTO_GENERATE_CREATED_DATE: "false"
+      PRESERVE_EXISTING_METADATA: "true"
+    volumes:
+      - ./gpt-prompts:/app/prompts
+    networks: [default, homelab]
+  webserver:
+    environment:
+      PAPERLESS_TASK_WORKERS: "1"
+      PAPERLESS_THREADS_PER_WORKER: "2"
