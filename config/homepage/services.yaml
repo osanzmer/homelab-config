@@ -1,80 +1,98 @@
-- Cine:
-    - Jellyfin:
+- Familia:
+    - Cine:
         href: https://watch.home.lab
         icon: jellyfin.png
-        server: my-docker
-        container: jellyfin
-    - Seerr:
+        description: Películas y series
+    - Pedir:
         href: https://request.home.lab
         icon: jellyseerr.png
-        server: my-docker
-        container: jellyseerr
+        description: Pedir una película o serie
+    - Fotos:
+        href: https://photos.home.lab
+        icon: immich.png
+        description: Fotos y vídeos
+- Casa:
     - Home Assistant:
         href: https://iot.home.lab
         icon: home-assistant.png
-        server: my-docker
-        container: homeassistant
-    - IA:
+        description: Luces, enchufes y Jarvis
+- Yo:
+    - Chat IA:
         href: https://ai.home.lab
         icon: open-webui.png
-        server: my-docker
-        container: open-webui
-    - Immich:
-        href: https://photos.home.lab
-        icon: immich.png
-        server: my-docker
-        container: immich_server
-    - RomM:
-        icon: romm.png
-        href: https://games.home.lab
-        description: Juegos retro
-        server: my-docker
-        container: romm
-- Gestión:
-    - Radarr:
-        href: https://radarr.home.lab
-        icon: radarr.png
-        server: my-docker
-        container: radarr
-    - Sonarr:
-        href: https://sonarr.home.lab
-        icon: sonarr.png
-        server: my-docker
-        container: sonarr
-    - Prowlarr:
-        href: https://prowlarr.home.lab
-        icon: prowlarr.png
-        server: my-docker
-        container: prowlarr
+        description: IA local
+    - Documentos:
+        href: https://docs.home.lab
+        icon: paperless-ngx.png
+        description: Paperless
+    - Paperless-GPT:
+        href: https://gpt.home.lab
+        icon: paperless-ngx.png
+        description: Títulos y etiquetas con IA
+    - Enlaces:
+        href: https://keep.home.lab
+        icon: karakeep.png
+        description: Leer más tarde
+    - Buscador:
+        href: https://find.home.lab
+        icon: searxng.png
+        description: Búsqueda privada
+    - PDF:
+        href: https://pdf.home.lab
+        icon: stirling-pdf.png
+        description: Unir, firmar, OCR
+    - Sync:
+        href: https://sync.home.lab
+        icon: syncthing.png
+        description: Bóveda de Obsidian
+- Vigilar:
+    - Kuma:
+        href: https://monitor.home.lab
+        icon: uptime-kuma.png
+        description: Disponibilidad
+    - Registros:
+        href: https://logs.home.lab
+        icon: dozzle.png
+        description: Registros de los contenedores
+    - Cambios:
+        href: https://changes.home.lab
+        icon: changedetection.png
+        description: Precios vigilados
+- Descargas:
     - qBittorrent:
         href: https://downloads.home.lab
         icon: qbittorrent.png
-        server: my-docker
-        container: qbittorrent
+        description: Descargas
+    - Radarr:
+        href: https://radarr.home.lab
+        icon: radarr.png
+        description: Películas
+    - Sonarr:
+        href: https://sonarr.home.lab
+        icon: sonarr.png
+        description: Series
+    - Prowlarr:
+        href: https://prowlarr.home.lab
+        icon: prowlarr.png
+        description: Indexadores
     - Bazarr:
         href: https://bazarr.home.lab
         icon: bazarr.png
-        server: my-docker
-        container: bazarr
-- Sistema:
-    - Uptime Kuma:
-        href: https://status.home.lab
-        icon: uptime-kuma.png
-        server: my-docker
-        container: uptime-kuma
-    - Scrutiny:
-        href: https://disks.home.lab
-        icon: scrutiny.png
-        server: my-docker
-        container: scrutiny
-    - Beszel:
-        href: https://monitor.home.lab
-        icon: beszel.png
-        server: my-docker
-        container: beszel
-    - Dockge:
-        href: https://docker.home.lab
-        icon: dockge.png
-    - Pi-hole:
-        href: http://192.168.1.66/admin
-        icon: pi-hole.png
+        description: Subtítulos
+- Revisión 12 dic:
+    - Kavita:
+        href: https://comics.home.lab
+        icon: kavita.png
+        description: Lector
+    - Mylar3:
+        href: https://mylar.home.lab
+        icon: mylar.png
+        description: Cómics
+    - LazyLibrarian:
+        href: https://libros.home.lab
+        icon: lazylibrarian.png
+        description: Libros
+    - RomM:
+        href: https://games.home.lab
+        icon: romm.png
+        description: Juegos retro

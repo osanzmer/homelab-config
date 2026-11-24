@@ -297,13 +297,21 @@ services:
     ports:
       - "80:80"
       - "443:443"
+      - "443:443/udp"
     volumes:
+      - /srv/ipad:/srv/ipad:ro
       - ./config/caddy/conf:/etc/caddy:ro
       - ./config/caddy/data:/data
       - ./config/caddy/config:/config
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2019/config/"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+      start_period: 2m
 
   homeassistant:
-    image: ghcr.io/home-assistant/home-assistant:2026.11.0
+    image: ghcr.io/home-assistant/home-assistant:2026.11.2
     container_name: homeassistant
     labels:
       - 'diun.watch_repo=true'
@@ -316,6 +324,12 @@ services:
     volumes:
       - ./config/homeassistant:/config
       - /run/dbus:/run/dbus:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8123/manifest.json"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+      start_period: 2m
 
   whisper:
     <<: *common
@@ -345,3 +359,20 @@ services:
       - ./config/piper:/config
     ports:
       - "127.0.0.1:10200:10200"
+
+  speedtest:
+    image: lscr.io/linuxserver/speedtest-tracker:latest
+    container_name: speedtest
+    restart: unless-stopped
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: Europe/Madrid
+      APP_KEY: ${SPEEDTEST_APP_KEY}
+      APP_URL: https://speed.home.lab
+      DB_CONNECTION: sqlite
+      SPEEDTEST_SCHEDULE: "15 */3 * * *"
+      PRUNE_RESULTS_OLDER_THAN: "365"
+    volumes:
+      - ./config/speedtest:/config
+

@@ -9,100 +9,124 @@
 
 # --- Abiertos (tienen su propio usuario) ---
 watch.home.lab {
+	encode zstd gzip
 	reverse_proxy jellyfin:8096
 }
 request.home.lab {
+	encode zstd gzip
 	reverse_proxy jellyseerr:5055
 }
 status.home.lab {
+	encode zstd gzip
 	reverse_proxy uptime-kuma:3001
 }
 iot.home.lab, assist.home.lab {
+	encode zstd gzip
 	reverse_proxy 192.168.1.74:8123
 }
 
 # --- Solo para Oscar ---
 dashboard.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy homepage:3000
 }
 photos.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy 192.168.1.74:2283
 }
 ai.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy open-webui:8080
 }
 ollama.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy ollama:11434
 }
 docker.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy dockge:5001
 }
 downloads.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy qbittorrent:8080
 }
 radarr.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy radarr:7878
 }
 sonarr.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy sonarr:8989
 }
 prowlarr.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy prowlarr:9696
 }
 bazarr.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy bazarr:6767
 }
 
 games.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy romm:8080
 }
 backups.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy backrest:9898
 }
 mylar.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy mylar3:8090
 }
 
 libros.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy lazylibrarian:5299
 }
 
 comics.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy kavita:5000
 }
 
 logs.home.lab {
+	encode zstd gzip
         import solo_oscar
         reverse_proxy dozzle:8080
 }
 changes.home.lab {
+	encode zstd gzip
         import solo_oscar
         reverse_proxy changedetection:5000
 }
 keep.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy karakeep:3000
 }
 find.home.lab {
+	encode zstd gzip
         import solo_oscar
         reverse_proxy searxng:8080
 }
 pdf.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	request_body {
 		max_size 200MB
@@ -111,16 +135,31 @@ pdf.home.lab {
 }
 
 docs.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy paperless:8000
 }
 
 sync.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy syncthing:8384
 }
 
 gpt.home.lab {
+	encode zstd gzip
 	import solo_oscar
 	reverse_proxy paperless-gpt:8080
+}
+
+speed.home.lab {
+	encode zstd gzip
+	import solo_oscar
+	reverse_proxy speedtest:80
+}
+
+pad.home.lab {
+	encode zstd gzip
+	root * /srv/ipad
+	file_server
 }
