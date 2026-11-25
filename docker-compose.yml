@@ -126,22 +126,6 @@ services:
       - ./config/uptime-kuma:/app/data
     ports:
       - "3001:3001"
-  backrest:
-    image: garethgeorge/backrest:latest
-    container_name: backrest
-    environment:
-      BACKREST_DATA: /data
-      BACKREST_CONFIG: /config/config.json
-      XDG_CACHE_HOME: /cache
-      TZ: "Europe/Madrid"
-    volumes:
-      - ./config/backrest/data:/data
-      - ./config/backrest/config:/config
-      - ./config/backrest/cache:/cache
-      - /srv/restic:/repos/principal
-      - /data/backups/restic-copia:/repos/copia
-      - /data/restaurado:/restaurado
-    restart: unless-stopped
   kavita:
     image: jvmilazz0/kavita:latest
     container_name: kavita
