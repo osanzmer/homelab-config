@@ -21,16 +21,6 @@ services:
       - "22000:22000/tcp"
       - "22000:22000/udp"
     restart: unless-stopped
-  stirling-pdf:
-    image: stirlingtools/stirling-pdf:latest
-    container_name: stirling-pdf
-    environment:
-      DOCKER_ENABLE_SECURITY: "false"
-      LANGS: "es_ES"
-    volumes:
-      - ./config/stirling/tessdata:/usr/share/tessdata
-      - ./config/stirling/configs:/configs
-    restart: unless-stopped
   searxng:
     image: searxng/searxng:latest
     container_name: searxng
