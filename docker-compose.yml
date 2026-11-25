@@ -118,14 +118,6 @@ services:
     ports:
       - "127.0.0.1:9696:9696"
 
-  uptime-kuma:
-    image: louislam/uptime-kuma:1
-    container_name: uptime-kuma
-    restart: unless-stopped
-    volumes:
-      - ./config/uptime-kuma:/app/data
-    ports:
-      - "3001:3001"
   kavita:
     image: jvmilazz0/kavita:latest
     container_name: kavita
