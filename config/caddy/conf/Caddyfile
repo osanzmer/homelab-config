@@ -121,11 +121,6 @@ backups.home.lab {
 	import solo_oscar
 	reverse_proxy backrest:9898
 }
-mylar.home.lab {
-	encode zstd gzip
-	import solo_oscar
-	reverse_proxy mylar3:8090
-}
 
 libros.home.lab {
 	encode zstd gzip
