@@ -8,13 +8,23 @@
 }
 
 # --- Abiertos (tienen su propio usuario) ---
-watch.home.lab {
+cine.home.lab {
 	encode zstd gzip
 	reverse_proxy jellyfin:8096
 }
-request.home.lab {
+
+# S19: redirección temporal, quitar el 12 dic
+watch.home.lab {
+	redir https://cine.home.lab{uri} 302
+}
+pedir.home.lab {
 	encode zstd gzip
 	reverse_proxy jellyseerr:5055
+}
+
+# S19: redirección temporal, quitar el 12 dic
+request.home.lab {
+	redir https://pedir.home.lab{uri} 302
 }
 status.home.lab {
 	encode zstd gzip
@@ -26,15 +36,27 @@ iot.home.lab, assist.home.lab {
 }
 
 # --- Solo para Oscar ---
-dashboard.home.lab {
+inicio.home.lab {
 	encode zstd gzip
 	import solo_oscar
 	reverse_proxy homepage:3000
 }
-photos.home.lab {
+
+# S19: redirección temporal, quitar el 12 dic
+dashboard.home.lab {
+	import solo_oscar
+	redir https://inicio.home.lab{uri} 302
+}
+fotos.home.lab {
 	encode zstd gzip
 	import solo_oscar
 	reverse_proxy 192.168.1.74:2283
+}
+
+# S19: redirección temporal, quitar el 12 dic
+photos.home.lab {
+	import solo_oscar
+	redir https://fotos.home.lab{uri} 302
 }
 ai.home.lab {
 	encode zstd gzip
@@ -51,10 +73,16 @@ docker.home.lab {
 	import solo_oscar
 	reverse_proxy dockge:5001
 }
-downloads.home.lab {
+dl.home.lab {
 	encode zstd gzip
 	import solo_oscar
 	reverse_proxy qbittorrent:8080
+}
+
+# S19: redirección temporal, quitar el 12 dic
+downloads.home.lab {
+	import solo_oscar
+	redir https://dl.home.lab{uri} 302
 }
 radarr.home.lab {
 	encode zstd gzip
@@ -77,10 +105,16 @@ bazarr.home.lab {
 	reverse_proxy bazarr:6767
 }
 
-games.home.lab {
+juegos.home.lab {
 	encode zstd gzip
 	import solo_oscar
 	reverse_proxy romm:8080
+}
+
+# S19: redirección temporal, quitar el 12 dic
+games.home.lab {
+	import solo_oscar
+	redir https://juegos.home.lab{uri} 302
 }
 backups.home.lab {
 	encode zstd gzip
@@ -110,10 +144,16 @@ logs.home.lab {
         import solo_oscar
         reverse_proxy dozzle:8080
 }
-changes.home.lab {
+diff.home.lab {
 	encode zstd gzip
         import solo_oscar
         reverse_proxy changedetection:5000
+}
+
+# S19: redirección temporal, quitar el 12 dic
+changes.home.lab {
+        import solo_oscar
+	redir https://diff.home.lab{uri} 302
 }
 keep.home.lab {
 	encode zstd gzip
@@ -124,14 +164,6 @@ find.home.lab {
 	encode zstd gzip
         import solo_oscar
         reverse_proxy searxng:8080
-}
-pdf.home.lab {
-	encode zstd gzip
-	import solo_oscar
-	request_body {
-		max_size 200MB
-	}
-	reverse_proxy stirling-pdf:8080
 }
 
 docs.home.lab {
