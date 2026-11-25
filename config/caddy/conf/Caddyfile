@@ -26,9 +26,14 @@ pedir.home.lab {
 request.home.lab {
 	redir https://pedir.home.lab{uri} 302
 }
-status.home.lab {
+up.home.lab {
 	encode zstd gzip
 	reverse_proxy uptime-kuma:3001
+}
+
+# S19: redirección temporal, quitar el 12 dic
+status.home.lab {
+	redir https://up.home.lab{uri} 302
 }
 iot.home.lab, assist.home.lab {
 	encode zstd gzip
@@ -116,11 +121,6 @@ games.home.lab {
 	import solo_oscar
 	redir https://juegos.home.lab{uri} 302
 }
-backups.home.lab {
-	encode zstd gzip
-	import solo_oscar
-	reverse_proxy backrest:9898
-}
 
 
 comics.home.lab {
@@ -184,4 +184,9 @@ pad.home.lab {
 	encode zstd gzip
 	root * /srv/ipad
 	file_server
+}
+
+marco.home.lab {
+	encode zstd gzip
+	reverse_proxy immich-kiosk:3000
 }
