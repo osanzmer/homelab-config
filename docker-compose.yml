@@ -142,18 +142,6 @@ services:
       - /data/backups/restic-copia:/repos/copia
       - /data/restaurado:/restaurado
     restart: unless-stopped
-  lazylibrarian:
-    image: lscr.io/linuxserver/lazylibrarian:latest
-    container_name: lazylibrarian
-    environment:
-      PUID: "1000"
-      PGID: "1000"
-      TZ: "Europe/Madrid"
-    volumes:
-      - ./config/lazylibrarian:/config
-      - /data/libros:/books
-      - /data:/data
-    restart: unless-stopped
   kavita:
     image: jvmilazz0/kavita:latest
     container_name: kavita
