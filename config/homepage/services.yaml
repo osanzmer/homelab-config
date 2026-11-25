@@ -1,14 +1,14 @@
 - Familia:
     - Cine:
-        href: https://watch.home.lab
+        href: https://cine.home.lab
         icon: jellyfin.png
         description: Películas y series
     - Pedir:
-        href: https://request.home.lab
+        href: https://pedir.home.lab
         icon: jellyseerr.png
         description: Pedir una película o serie
     - Fotos:
-        href: https://photos.home.lab
+        href: https://fotos.home.lab
         icon: immich.png
         description: Fotos y vídeos
 - Casa:
@@ -47,7 +47,7 @@
         description: Bóveda de Obsidian
 - Vigilar:
     - Kuma:
-        href: https://monitor.home.lab
+        href: https://up.home.lab
         icon: uptime-kuma.png
         description: Disponibilidad
     - Registros:
@@ -55,12 +55,12 @@
         icon: dozzle.png
         description: Registros de los contenedores
     - Cambios:
-        href: https://changes.home.lab
+        href: https://diff.home.lab
         icon: changedetection.png
         description: Precios vigilados
 - Descargas:
     - qBittorrent:
-        href: https://downloads.home.lab
+        href: https://dl.home.lab
         icon: qbittorrent.png
         description: Descargas
     - Radarr:
@@ -93,6 +93,6 @@
         icon: lazylibrarian.png
         description: Libros
     - RomM:
-        href: https://games.home.lab
+        href: https://juegos.home.lab
         icon: romm.png
         description: Juegos retro
