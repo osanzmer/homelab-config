@@ -26,15 +26,7 @@ pedir.home.lab {
 request.home.lab {
 	redir https://pedir.home.lab{uri} 302
 }
-up.home.lab {
-	encode zstd gzip
-	reverse_proxy uptime-kuma:3001
-}
 
-# S19: redirección temporal, quitar el 12 dic
-status.home.lab {
-	redir https://up.home.lab{uri} 302
-}
 iot.home.lab, assist.home.lab {
 	encode zstd gzip
 	reverse_proxy 192.168.1.74:8123
@@ -129,31 +121,11 @@ comics.home.lab {
 	reverse_proxy kavita:5000
 }
 
-logs.home.lab {
-	encode zstd gzip
-        import solo_oscar
-        reverse_proxy dozzle:8080
-}
-diff.home.lab {
-	encode zstd gzip
-        import solo_oscar
-        reverse_proxy changedetection:5000
-}
 
-# S19: redirección temporal, quitar el 12 dic
-changes.home.lab {
-        import solo_oscar
-	redir https://diff.home.lab{uri} 302
-}
 keep.home.lab {
 	encode zstd gzip
 	import solo_oscar
 	reverse_proxy karakeep:3000
-}
-find.home.lab {
-	encode zstd gzip
-        import solo_oscar
-        reverse_proxy searxng:8080
 }
 
 docs.home.lab {
