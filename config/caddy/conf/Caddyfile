@@ -156,9 +156,24 @@ pad.home.lab {
 	encode zstd gzip
 	root * /srv/ipad
 	file_server
+	header Cache-Control "no-store, max-age=0"
 }
 
 marco.home.lab {
 	encode zstd gzip
 	reverse_proxy immich-kiosk:3000
+}
+
+# Bajo demanda: homelab-demanda pdf on
+pdf.home.lab {
+	encode zstd gzip
+	import solo_oscar
+	reverse_proxy stirling-pdf:8080
+}
+
+# Bajo demanda: homelab-demanda fondo on
+fondo.home.lab {
+	encode zstd gzip
+	import solo_oscar
+	reverse_proxy rembg:7000
 }
