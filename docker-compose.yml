@@ -30,7 +30,7 @@ services:
       - TZ=Europe/Madrid
       - LOG_LEVEL=info
     ports:
-      - "8191:8191"
+      - "127.0.0.1:8191:8191"
     restart: unless-stopped
   jellyfin:
     <<: *common
@@ -167,8 +167,7 @@ services:
     volumes:
       - ./config/jellyseerr:/app/config
     ports:
-      - "5055:5055"
-
+      - "127.0.0.1:5055:5055"
   recyclarr:
     image: ghcr.io/recyclarr/recyclarr:8
     container_name: recyclarr
