@@ -36,7 +36,12 @@ iot.home.lab, assist.home.lab {
 inicio.home.lab {
 	encode zstd gzip
 	import solo_oscar
-	reverse_proxy homepage:3000
+	@yo path /yo/*
+	@noyo not path /yo/*
+	root @yo /srv/ipad
+	header @yo Cache-Control "no-store, max-age=0"
+	file_server @yo
+	reverse_proxy @noyo homepage:3000
 }
 
 # S19: redirección temporal, quitar el 12 dic
@@ -153,6 +158,8 @@ speed.home.lab {
 }
 
 pad.home.lab {
+	@yo path /yo/*
+	respond @yo 404
 	encode zstd gzip
 	root * /srv/ipad
 	file_server
@@ -176,4 +183,16 @@ fondo.home.lab {
 	encode zstd gzip
 	import solo_oscar
 	reverse_proxy rembg:7000
+}
+
+mon.home.lab {
+	encode zstd gzip
+	import solo_oscar
+	reverse_proxy beszel:8090
+}
+
+stats.home.lab {
+	encode zstd gzip
+	import solo_oscar
+	reverse_proxy jellystat:3000
 }
